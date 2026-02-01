@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Ride With Me?</title>
+  <style>
+    body {
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(180deg, #0a0a0a, #141414);
+      color: #fff;
+      overflow: hidden;
+    }
+
+    .box {
+      background: rgba(10, 10, 10, 0.75);
+      border-left: 6px solid #c4001a; /* Honda H'ness red */
+      padding: 40px;
+      border-radius: 18px;
+      text-align: center;
+      box-shadow: 0 0 35px rgba(196, 0, 26, 0.45);
+    }
+
+    h1 {
+      margin-bottom: 30px;
+      letter-spacing: 1.2px;
+      font-weight: 500;
+    }
+
+    button {
+      padding: 12px 32px;
+      font-size: 18px;
+      margin: 15px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: 0.25s ease;
+    }
+
+    #yes {
+      background: linear-gradient(135deg, #c4001a, #ff1e3c);
+      color: #fff;
+      font-weight: bold;
+      box-shadow: 0 0 18px rgba(196, 0, 26, 0.9);
+    }
+
+    #yes:hover {
+      transform: scale(1.12);
+    }
+
+    #no {
+      background: #2b2b2b;
+      color: #fff;
+      position: absolute;
+    }
+
+    .road {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      height: 120px;
+      background: repeating-linear-gradient(
+        to right,
+        #111 0px,
+        #111 50px,
+        #eee 50px,
+        #eee 70px
+      );
+      opacity: 0.12;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="box" id="content">
+    <h1>Will you be my Valentine<br>and ride pillion on my H’ness? 🏍️</h1>
+    <button id="yes" onclick="yesClicked()">Yes</button>
+    <button id="no" onmouseover="moveNo()">No</button>
+  </div>
+
+  <!-- Deep thump bike start sound -->
+  <audio id="bikeSound">
+    <source src="https://www.soundjay.com/motorcycle/motorcycle-start-and-drive-away-01.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="road"></div>
+
+  <script>
+    function yesClicked() {
+      const sound = document.getElementById("bikeSound");
+      sound.currentTime = 0;
+      sound.play();
+
+      document.getElementById("content").innerHTML =
+        "<h1>Welcome to the pillion seat,<br>partner 😘♥️<br><br>Let the thump do the talking 🖤</h1>";
+    }
+
+    function moveNo() {
+      const noBtn = document.getElementById("no");
+      const x = Math.random() * (window.innerWidth - 130);
+      const y = Math.random() * (window.innerHeight - 90);
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    }
+  </script>
+
+</body>
+</html>
